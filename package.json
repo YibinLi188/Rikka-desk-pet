@@ -1,0 +1,42 @@
+{
+  "name": "desktop-pet-pixel-rikka",
+  "version": "0.1.0",
+  "description": "A pixel-art Windows desktop pet inspired by Rikka Takanashi.",
+  "author": "YibinLi188",
+  "homepage": "https://github.com/YibinLi188/Rikka-desk-pet#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YibinLi188/Rikka-desk-pet.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YibinLi188/Rikka-desk-pet/issues"
+  },
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "verify": "node scripts/verify-render.mjs",
+    "package:win": "electron-builder --win dir"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^37.2.3",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "local.pixel.rikka.pet",
+    "productName": "Pixel Rikka Pet",
+    "icon": "src/assets/app-icon.ico",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "dir"
+      ]
+    }
+  }
+}

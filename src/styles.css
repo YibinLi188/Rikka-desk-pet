@@ -1,0 +1,247 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+}
+
+body {
+  display: grid;
+  place-items: center;
+}
+
+#pet-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  height: 100vh;
+  overflow: visible;
+}
+
+#pet {
+  max-width: 100vw;
+  max-height: 100vh;
+  width: auto;
+  height: var(--pet-height, 92px);
+  object-fit: contain;
+  image-rendering: auto;
+  cursor: grab;
+  filter: none;
+  transform-origin: 50% 90%;
+  animation: idle-bob 1.2s steps(2, end) infinite;
+}
+
+#pet:active {
+  cursor: grabbing;
+}
+
+body[data-state="eat"] #pet {
+  animation: none;
+}
+
+body[data-state="daydream"] #pet {
+  animation: idle-bob 1.6s steps(2, end) infinite;
+}
+
+body[data-state="astral"] #pet {
+  animation: astral-float 2.4s ease-in-out infinite;
+}
+
+body[data-state="dizzy"] #pet {
+  animation: dizzy-sway 1.05s steps(2, end) infinite;
+}
+
+body[data-state="sleep"] #pet {
+  height: var(--pet-sleep-height, 172px);
+  animation: sleep-breathe 1.8s ease-in-out infinite;
+}
+
+#zzz {
+  position: absolute;
+  left: 52%;
+  top: 32px;
+  z-index: 2;
+  display: none;
+  color: #2c2e4d;
+  font-family: "Segoe UI", sans-serif;
+  font-weight: 900;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+}
+
+#zzz span {
+  position: absolute;
+  display: block;
+  animation: z-float 1.6s ease-in-out infinite;
+}
+
+#zzz span:nth-child(1) {
+  font-size: 18px;
+  left: 22px;
+  top: 0;
+  animation-delay: 0s;
+}
+
+#zzz span:nth-child(2) {
+  font-size: 14px;
+  left: 0;
+  top: 31px;
+  animation-delay: 0.28s;
+}
+
+#zzz span:nth-child(3) {
+  font-size: 11px;
+  left: 32px;
+  top: 54px;
+  animation-delay: 0.56s;
+}
+
+body[data-state="sleep"] #zzz {
+  display: block;
+}
+
+#dots {
+  position: absolute;
+  right: 18%;
+  top: 10%;
+  z-index: 3;
+  display: none;
+  gap: 3px;
+  pointer-events: none;
+}
+
+#mood {
+  position: absolute;
+  left: 66%;
+  top: 7%;
+  z-index: 4;
+  min-width: 11px;
+  display: grid;
+  place-items: center;
+  padding: 2px 4px;
+  color: #34324e;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(52, 50, 78, 0.75);
+  border-radius: 5px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(3px) scale(0.86);
+}
+
+#mood.visible {
+  animation: mood-pop 2.4s ease-out both;
+}
+
+#dots span {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: #2c2e4d;
+  display: block;
+  animation: dot-pulse 1.15s ease-in-out infinite;
+}
+
+#dots span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+#dots span:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+body[data-state="daydream"] #dots {
+  display: flex;
+}
+
+@keyframes idle-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes sleep-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(1px) scale(1.004);
+  }
+}
+
+@keyframes astral-float {
+  0%,
+  100% {
+    transform: translateY(1px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes dizzy-sway {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-1px) rotate(-0.35deg);
+  }
+  75% {
+    transform: translateX(1px) rotate(0.35deg);
+  }
+}
+
+@keyframes mood-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(3px) scale(0.86);
+  }
+  18%,
+  70% {
+    opacity: 1;
+    transform: translateY(-1px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.94);
+  }
+}
+
+@keyframes z-float {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-11px) scale(1.08);
+  }
+}
+
+@keyframes dot-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0) scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.15);
+  }
+}

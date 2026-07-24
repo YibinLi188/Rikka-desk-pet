@@ -1,0 +1,42 @@
+{
+  "idle": {
+    "src": "./assets/idle.png",
+    "width": 699,
+    "height": 1170
+  },
+  "sleep": {
+    "src": "./assets/sleep.png",
+    "width": 1015,
+    "height": 906
+  },
+  "eat": {
+    "src": "./assets/eat.png",
+    "width": 727,
+    "height": 1101
+  },
+  "daydream": {
+    "src": "./assets/daydream.png",
+    "width": 764,
+    "height": 1143
+  },
+  "astral": {
+    "src": "./assets/astral.png",
+    "width": 901,
+    "height": 1239
+  },
+  "dizzy": {
+    "src": "./assets/dizzy.png",
+    "width": 856,
+    "height": 1177
+  },
+  "confused": {
+    "src": "./assets/confused.png",
+    "width": 799,
+    "height": 1220
+  },
+  "shy": {
+    "src": "./assets/shy.png",
+    "width": 712,
+    "height": 1205
+  }
+}

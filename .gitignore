@@ -1,0 +1,21 @@
+node_modules/
+dist/
+captures/
+*.log
+.env
+.DS_Store
+
+# Local one-off prototypes and source-image preparation helpers.
+index.html
+pixel-pet.js
+scripts/capture-preview.cjs
+scripts/make_*.py
+scripts/patch_*.py
+scripts/repair_*.py
+
+# Superseded local asset experiments; the app uses the named state assets instead.
+src/assets/eat-alt.png
+src/assets/pet.png
+src/assets/reference-source.png
+src/assets/walk.png
+src/assets/walk-alt.png
