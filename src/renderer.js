@@ -11,17 +11,59 @@ const stateSources = {
   shy: './assets/shy.png',
   surprise: './assets/surprise.png',
   angry: './assets/angry.png',
-  sad: './assets/sad.png'
+  sad: './assets/sad.png',
+  idleBlink: './assets/idle-blink.png',
+  sadTear1: './assets/sad-tear-1.png',
+  sadTear2: './assets/sad-tear-2.png'
 };
 
 let dragPointer = null;
 let currentState = 'idle';
 let moodTimer;
+let frameTimer;
+
+function setFrame(source) {
+  pet.src = source;
+}
+
+function stopFrameAnimation() {
+  clearTimeout(frameTimer);
+}
+
+function scheduleFrameAnimation(state) {
+  if (state === 'idle') {
+    const blink = () => {
+      if (currentState !== 'idle') return;
+      setFrame(stateSources.idleBlink);
+      frameTimer = setTimeout(() => {
+        if (currentState !== 'idle') return;
+        setFrame(stateSources.idle);
+        frameTimer = setTimeout(blink, 2_800 + Math.round(Math.random() * 2_400));
+      }, 130);
+    };
+    frameTimer = setTimeout(blink, 2_800 + Math.round(Math.random() * 2_400));
+    return;
+  }
+
+  if (state === 'sad') {
+    const frames = [stateSources.sad, stateSources.sadTear1, stateSources.sadTear2];
+    let index = 0;
+    const advanceTears = () => {
+      if (currentState !== 'sad') return;
+      index = (index + 1) % frames.length;
+      setFrame(frames[index]);
+      frameTimer = setTimeout(advanceTears, 520);
+    };
+    frameTimer = setTimeout(advanceTears, 520);
+  }
+}
 
 function applyState(state) {
   currentState = state;
   document.body.dataset.state = state;
-  pet.src = stateSources[state] || stateSources.idle;
+  stopFrameAnimation();
+  setFrame(stateSources[state] || stateSources.idle);
+  scheduleFrameAnimation(state);
   scheduleMood();
 }
 
