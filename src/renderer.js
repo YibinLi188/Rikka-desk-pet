@@ -8,7 +8,10 @@ const stateSources = {
   astral: './assets/astral.png',
   dizzy: './assets/dizzy.png',
   confused: './assets/confused.png',
-  shy: './assets/shy.png'
+  shy: './assets/shy.png',
+  surprise: './assets/surprise.png',
+  angry: './assets/angry.png',
+  sad: './assets/sad.png'
 };
 
 let dragPointer = null;

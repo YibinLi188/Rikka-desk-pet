@@ -38,5 +38,20 @@
     "src": "./assets/shy.png",
     "width": 712,
     "height": 1205
+  },
+  "surprise": {
+    "src": "./assets/surprise.png",
+    "width": 757,
+    "height": 1180
+  },
+  "angry": {
+    "src": "./assets/angry.png",
+    "width": 703,
+    "height": 1195
+  },
+  "sad": {
+    "src": "./assets/sad.png",
+    "width": 716,
+    "height": 1202
   }
 }

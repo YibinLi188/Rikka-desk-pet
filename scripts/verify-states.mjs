@@ -10,7 +10,7 @@ const electronBin = process.platform === 'win32'
   : join(root, 'node_modules', '.bin', 'electron');
 mkdirSync(captures, { recursive: true });
 
-for (const state of ['idle', 'eat', 'daydream', 'sleep', 'astral', 'dizzy', 'confused', 'shy']) {
+for (const state of ['idle', 'eat', 'daydream', 'sleep', 'astral', 'dizzy', 'confused', 'shy', 'surprise', 'angry', 'sad']) {
   const out = join(captures, `${state}-state.png`);
   const result = spawnSync(electronBin, ['.'], {
     cwd: root,

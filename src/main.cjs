@@ -91,7 +91,10 @@ function showMenu() {
         { label: '睡觉', type: 'radio', checked: settings.state === 'sleep', click: () => setState('sleep') },
         { label: '神游', type: 'radio', checked: settings.state === 'astral', click: () => setState('astral') },
         { label: '晕倒', type: 'radio', checked: settings.state === 'dizzy', click: () => setState('dizzy') },
-        { label: '害羞', type: 'radio', checked: settings.state === 'shy', click: () => setState('shy') }
+        { label: '害羞', type: 'radio', checked: settings.state === 'shy', click: () => setState('shy') },
+        { label: '惊讶', type: 'radio', checked: settings.state === 'surprise', click: () => setState('surprise') },
+        { label: '生气', type: 'radio', checked: settings.state === 'angry', click: () => setState('angry') },
+        { label: '伤心', type: 'radio', checked: settings.state === 'sad', click: () => setState('sad') }
       ]
     },
     {
@@ -209,7 +212,7 @@ function isNight() {
 }
 
 function pickAutomaticState() {
-  const daytimeStates = ['idle', 'eat', 'daydream', 'astral', 'dizzy', 'shy'];
+  const daytimeStates = ['idle', 'eat', 'daydream', 'astral', 'dizzy', 'shy', 'surprise', 'angry', 'sad'];
   const nightStates = ['sleep', 'sleep', 'sleep', 'daydream', 'astral'];
   const candidates = isNight() ? nightStates : daytimeStates;
   const alternatives = candidates.filter(state => state !== settings.state);
